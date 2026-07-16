@@ -1,0 +1,63 @@
+{
+  "name": "stability-sim-lib",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A dependency-free discrete-event simulator for distributed system stability experiments",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./engine": {
+      "types": "./dist/engine/index.d.ts",
+      "import": "./dist/engine/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "npm run build && tsc -p tsconfig.json && tsc -p tsconfig.examples.json",
+    "check": "npm run typecheck",
+    "test": "npm run build && tsx --test test/**/*.test.ts",
+    "example:metastable-retry": "node examples/metastable-retry.ts",
+    "example:gc-death-spiral": "node examples/gc-death-spiral.ts",
+    "example:connection-pool-exhaustion": "node examples/connection-pool-exhaustion.ts",
+    "example:cache-stampede": "node examples/cache-stampede.ts",
+    "example:cache-flush": "node examples/cache-flush.ts",
+    "example:timeout-cascade": "node examples/timeout-cascade.ts",
+    "example:lb-sinkholing": "node examples/lb-sinkholing.ts",
+    "example:goodput-collapse": "node examples/goodput-collapse.ts",
+    "example:json": "node examples/from-json.ts",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "volta": {
+    "node": "24.14.1"
+  },
+  "keywords": [
+    "discrete-event-simulation",
+    "distributed-systems",
+    "reliability",
+    "simulation"
+  ],
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.8.3"
+  }
+}
