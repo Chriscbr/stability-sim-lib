@@ -9,7 +9,7 @@ import {
   Retry,
   Scenario,
   Traffic,
-} from 'stability-sim-lib';
+} from 'stability-sim';
 import { printSummary } from './helpers.ts';
 
 /**

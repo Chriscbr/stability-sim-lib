@@ -1,7 +1,6 @@
 {
-  "name": "stability-sim-lib",
+  "name": "stability-sim",
   "version": "0.2.0",
-  "private": true,
   "description": "A dependency-free discrete-event simulator for distributed system stability experiments",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,11 +22,24 @@
   },
   "files": [
     "dist",
+    "LICENSE",
     "README.md"
   ],
   "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chriscbr/stability-sim-lib.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Chriscbr/stability-sim-lib/issues"
+  },
+  "homepage": "https://github.com/Chriscbr/stability-sim-lib#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
     "typecheck": "npm run build && tsc -p tsconfig.json && tsc -p tsconfig.examples.json",
     "check": "npm run typecheck",
     "test": "npm run build && tsx --test test/**/*.test.ts",
@@ -40,7 +52,8 @@
     "example:lb-sinkholing": "node examples/lb-sinkholing.ts",
     "example:goodput-collapse": "node examples/goodput-collapse.ts",
     "example:json": "node examples/from-json.ts",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check && npm test"
   },
   "engines": {
     "node": ">=22.18"

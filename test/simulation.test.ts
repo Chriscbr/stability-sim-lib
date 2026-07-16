@@ -239,7 +239,7 @@ test('supports stepping, time series, callbacks, and JSON construction', () => {
 });
 
 test('is importable through the compiled package export map', async () => {
-  const packageApi = await import('stability-sim-lib');
+  const packageApi = await import('stability-sim');
 
   assert.equal(typeof packageApi.Scenario, 'function');
   assert.equal(typeof packageApi.Client, 'function');

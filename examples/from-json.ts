@@ -1,4 +1,4 @@
-import { Scenario } from 'stability-sim-lib';
+import { Scenario } from 'stability-sim';
 import { printSummary } from './helpers.ts';
 
 /**

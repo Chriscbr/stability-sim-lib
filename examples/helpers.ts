@@ -1,4 +1,4 @@
-import type { SimulationResult } from 'stability-sim-lib';
+import type { SimulationResult } from 'stability-sim';
 
 export function printSummary(title: string, result: SimulationResult): void {
   const { finalSnapshot } = result;

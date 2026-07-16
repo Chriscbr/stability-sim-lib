@@ -9,7 +9,7 @@ import {
   Server,
   ServerCrash,
   Traffic,
-} from 'stability-sim-lib';
+} from 'stability-sim';
 import { printSummary } from './helpers.ts';
 
 /**

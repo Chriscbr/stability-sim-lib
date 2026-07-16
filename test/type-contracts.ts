@@ -15,8 +15,8 @@ import {
   Simulation,
   ThrottleMode,
   Traffic,
-} from 'stability-sim-lib';
-import type { ScenarioJSON, TrafficPattern } from 'stability-sim-lib';
+} from 'stability-sim';
+import type { ScenarioJSON, TrafficPattern } from 'stability-sim';
 
 const client = new Client('client', {
   trafficPattern: Traffic.burst({ count: 1, atTime: 0 }),

@@ -1,4 +1,4 @@
-# stability-sim-lib
+# stability-sim
 
 A typed, dependency-free discrete-event simulation library for distributed-system stability experiments.
 The simulator was extracted from [stability-sim](https://github.com/marcbrooker/stability-sim) into a standalone library with a [CDK](https://github.com/aws/aws-cdk)-like API.
@@ -12,13 +12,13 @@ Once a scenario is created, it can be run synchronously.
 Node.js 22.18 or newer is required.
 
 ```bash
-npm install stability-sim-lib
+npm install stability-sim
 ```
 
 ## Usage
 
 ```ts
-import { Client, Distribution, LoadBalancer, LoadBalancerStrategy, Queue, Retry, Scenario, Server, ServerCrash, Traffic } from 'stability-sim-lib';
+import { Client, Distribution, LoadBalancer, LoadBalancerStrategy, Queue, Retry, Scenario, Server, ServerCrash, Traffic } from 'stability-sim';
 
 const scenario = new Scenario({
   name: 'Metastable Retry Storm',
@@ -157,7 +157,7 @@ For more examples, see the [examples directory](./examples).
 A simulation can also be created from a raw JSON object by calling `Scenario.fromJSON()`.
 
 ```ts
-import type { ScenarioJSON } from 'stability-sim-lib';
+import type { ScenarioJSON } from 'stability-sim';
 
 const document = {
   schemaVersion: 1,
@@ -443,4 +443,4 @@ npm test
 npm pack --dry-run
 ```
 
-The build emits ESM JavaScript, source maps, and `.d.ts` declarations under `dist/`. Advanced low-level engine classes are available from `stability-sim-lib/engine`.
+The build emits ESM JavaScript, source maps, and `.d.ts` declarations under `dist/`. Advanced low-level engine classes are available from `stability-sim/engine`.
